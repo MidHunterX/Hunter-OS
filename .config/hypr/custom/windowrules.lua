@@ -45,7 +45,6 @@ hl.window_rule({
   pin = true,
   no_initial_focus = true,
   idle_inhibit = "always",
-  no_focus = true
 })
 
 -- Cycle through windows with mainMod + n
@@ -98,6 +97,18 @@ hl.window_rule({
   no_blur = true,
 })
 
+-- BETTER SUB WINDOW
+-- =================
+
+local dialog_size = 0.7
+hl.window_rule({
+  name = "System Dialog",
+  match = { class = "^(xdg-desktop-portal-gtk)$" },
+  size = { "(monitor_w*" .. dialog_size .. ")", "(monitor_h*" .. dialog_size .. ")" },
+  float = true,
+  center = true,
+})
+
 -- MULTIMEDIA
 -- ==========
 
@@ -138,18 +149,6 @@ hl.window_rule({
 -- Floating Window border color (#ff6666 #ffd580)
 -- windowrule = match:float true, border_color $error
 
--- Smol Window (Special Workspace)
-hl.window_rule({
-  name = "smol",
-  match = { class = "smol" },
-  float = true,
-  -- border_color = colors.secondary,
-  -- size = (monitor_w*0.602) (monitor_h*0.6)
-  size = { "(monitor_w*0.7)", "(monitor_h*0.7)" },
-  center = true,
-  border_color = "rgba(f9e2afff)" -- Sync to Pixelbar colors
-})
-
 -- nvim_textinput Window
 hl.window_rule({
   name = "textinput",
@@ -164,8 +163,21 @@ hl.window_rule({
 -- █░█░█ █▀█ █▀█ █▄▀ █▀ █▀█ ▄▀█ █▀▀ █▀▀   █▀█ █░█ █░░ █▀▀ █▀
 -- ▀▄▀▄▀ █▄█ █▀▄ █░█ ▄█ █▀▀ █▀█ █▄▄ ██▄   █▀▄ █▄█ █▄▄ ██▄ ▄█
 
--- Create a smol kitty on special workspace
-hl.workspace_rule({
-  workspace = "special:magic",
-  on_created_empty = "kitty --class smol"
+-- Smol Window (Special Workspace)
+hl.window_rule({
+  name = "smol",
+  match = { class = "smol" },
+  float = true,
+  -- border_color = colors.secondary,
+  -- size = (monitor_w*0.602) (monitor_h*0.6)
+  size = { "(monitor_w*0.7)", "(monitor_h*0.7)" },
+  center = true,
+  border_color = "rgba(f9e2afff)" -- Sync to Pixelbar colors
 })
+
+-- Create a smol kitty on special workspace
+hl.on("workspace.created", function(ws)
+    if ws.name == "special:magic" then
+        hl.exec_cmd("kitty --class smol")
+    end
+end)

@@ -193,7 +193,7 @@ hl.define_submap("Execute", function()
     local BrightnessMenu =
     [[ "Brightness Mode (e > b)" "--" " u - brightness +2\n d - brightness -1\n x - learn\n l - lock toggle\n q - exit\n esc - exit" ]]
     hl.define_submap("Brightness", function()
-        hl.bind("u", hl.dsp.exec_cmd("swayosd-client --brightness +2"), { repeating = true })
+        hl.bind("u", hl.dsp.exec_cmd("swayosd-client --brightness +1"), { repeating = true })
         hl.bind("d", hl.dsp.exec_cmd("swayosd-client --brightness -1"), { repeating = true })
         local exit_brightness = function()
             hl.dispatch(hl.dsp.submap("reset"))
