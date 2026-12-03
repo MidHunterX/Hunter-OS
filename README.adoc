@@ -152,7 +152,7 @@ fish(<a href='{gh-repo-master}/.config/fish/'>Fish Shell</a>)
 cd{{🟡 zoxide / cd}}
 volume{{🔴 pamixer}}
 brillo{{🔴 brillo}}
-waybar(<a href='{gh-repo-master}/.config/waybar/'>Waybar</a>)
+quickshell(<a href='{gh-repo-master}/.config/quickshell/'>quickshell</a>)
 nf(Nerd Font)
 fzf{{🔴 fzf}}
 git{{🟡 git / lazygit}}
@@ -160,9 +160,9 @@ prompt(<a href='{gh-repo-master}/.config/starship/'>Starship Prompt</a>)
 
 hypr --> kitty
 hypr --startup--> expression --> awww --wayland--> hypr
-hypr --startup--> awww & waybar
+hypr --startup--> awww & quickshell
 hypr --textinput--> nvim
-waybar --submap--> hypr
+quickshell --submap--> hypr
 run --> tmux & nvim
 
 kitty --scrollback pager--> nvim
@@ -178,7 +178,6 @@ nvim --vifm.vim--> vifm
 vifm --$editor--> nvim
 nvim --> nf & find & git & grep
 nvim --graphics_protocol--> kitty
-waybar --> volume & brillo & nf
 ----
 
 .🎨 Dynamic UI Coloring Diagram
@@ -227,7 +226,7 @@ gen --> app[🟢 fuzzel] --themes/colors.ini--> default_fallback
 gen --> top[🟢 btop] --themes/colors.theme--> settings
 gen --> app2[🟢 vicinae] --(Plugins UI)--> settings
 gen --> power[🔴 wlogout]
-gen --> waybar[🟢 <del>waybar</del> QuickShell]
+gen --> quickshell[🟢 <del>waybar</del> QuickShell]
 gen --> vis[🔴 cava]
 
 ansi --> kitty
@@ -560,7 +559,6 @@ When using `curlftpfs` to FUSE mount and copy files over FTP, there's a common i
 | adw-gtk-theme               | libadwaita theme             | pacman
 | swayidle                    | Wayland Idle Manager         | pacman
 | swayosd                     | On Screen Display Window     | pacman
-| waybar                      | Wayland Status Bar           | pacman
 | wl-clipboard                | wl-copy + wl-paste           | pacman
 | wtype                       | Wayland Keystrokes Emulation | pacman
 | quickshell                  | Qt GUI Shell                 | pacman
@@ -799,7 +797,7 @@ cat /etc/group
 
 [source,bash]
 ----
-sudo usermod -G wheel,audio,video,power,input,storage midhunter
+sudo usermod -G wheel,audio,video,power,input,storage <username>
 ----
 [%header]
 |===
@@ -815,7 +813,7 @@ sudo usermod -G wheel,audio,video,power,input,storage midhunter
 Verify currently active groups:
 [source,bash]
 ----
-groups midhunter
+groups <username>
 ----
 ====
 
@@ -891,7 +889,7 @@ sudoedit /etc/systemd/system/getty@tty1.service.d/skip-username.conf
 ----
 [Service]
 ExecStart=
-ExecStart=-/sbin/agetty -o '-p -- midhunter' --noclear --skip-login - $TERM
+ExecStart=-/sbin/agetty -o '-p -- <username>' --noclear --skip-login - $TERM
 ----
 
 or use this line if you want to **auto login** to a specific user on TTY1
@@ -901,7 +899,7 @@ or use this line if you want to **auto login** to a specific user on TTY1
 ----
 [Service]
 ExecStart=
-ExecStart=-/sbin/agetty --noissue --autologin 'midhunter' - $TERM
+ExecStart=-/sbin/agetty --noissue --autologin '<username>' - $TERM
 ----
 ====
 
@@ -1104,12 +1102,15 @@ Now you just clone normally. Git and SSH handle the rest. No more manual switchi
 [discrete]
 == 🌐 The Coherent Locale
 
+> "Just because everyone collectively decide to believe in a falsehood, doesn't
+> make it true."
+
 WARNING: Do not try this at home.
 
 There's one important caveat: Even though many core Linux toolchains support
 custom locale name, almost every external tools expects locale to be in the
 format of `{Lang}_{2 Letter Code}`. So, we are renaming it to something like
-`en_XX`
+`en_XX`. This makes this locale compatible with almost every tools.
 
 .Copy en_HUNTER Locale and Compile
 [source,bash]
