@@ -1,5 +1,3 @@
-" vim: set filetype=vim :
-
 " ▄▀█ █▀▀ █▀ ▀█▀ █░█ █▀▀ ▀█▀ █ █▀▀ █▀
 " █▀█ ██▄ ▄█ ░█░ █▀█ ██▄ ░█░ █ █▄▄ ▄█
 " @4357H371C5
@@ -62,11 +60,10 @@ command! FZFfind : let $FZF_PICK = term('fd --type d --type f --hidden --exclude
       \|     execute system('[ -f "$FZF_PICK" ] && echo goto || echo cd') fnameescape($FZF_PICK)
       \| endif
 nnoremap <c-f> :FZFfind<cr>
-nnoremap ? :FZFfind<cr>
 
 " Open random media file [rr]
 " --------------------------------------------------------------------------- "
-command! OpenRandomFile :let $RANDOM_FILE = system('fd -e mp4 -e mkv -e avi -e jpg -e png -e jpeg -e gif --type f --hidden --exclude ".git" | shuf -n 1') |
+command! OpenRandomFile :let $RANDOM_FILE = system('fd -e mp3 -e m4a -e ogg -e flac -e mp4 -e mkv -e avi -e jpg -e png -e jpeg -e gif --type f --hidden --exclude ".git" | shuf -n 1') |
       \ if $RANDOM_FILE != '' |
       \     execute 'goto' fnameescape($RANDOM_FILE) |
       \ endif
@@ -94,6 +91,7 @@ nnoremap gw :!$VIFM/scripts/set_wallpaper.pl %f &<CR>
 
 " FAST NAVIGATION >:D
 nnoremap / /<c-y>
+nnoremap ? /
 anoremap <ESC> <c-j>
 anoremap <c-l> <CR>
 anoremap <c-h> <c-o>
@@ -105,6 +103,7 @@ anoremap <c-i> <CR>
 nnoremap o :file<CR>
 nnoremap t :touch<SPACE>
 " m is reserved for marks, so using M for mkdir instead
+" even though m for mkdir is better since t is for touch
 nnoremap M :mkdir<SPACE>
 
 " TAB MANAGEMENT
@@ -161,8 +160,6 @@ nnoremap S :sort<cr>
 mark h ~/
 mark d ~/Downloads/
 mark c ~/.config/
-mark m ~/Mid_Hunter/
-
 
 " =========================================================================== "
 
@@ -201,6 +198,9 @@ view!
 
 " ACTIVATE SCREEN/TMUX SUPPORT
 screen!
+
+" HIDE USELESS DIRS
+windo filter /lost\+found\//
 
 " --------------------------------------------------------------------------- "
 
@@ -366,6 +366,9 @@ endif
 " \*.simplecov,*.thor,
 " " Protocol Buffer (TEXT):
 " \pb.txt,proto.text,*.textpb,*.pbtxt,*.prototxt,*.textproto,
+
+" Custom files
+fileviewer .runrc bat --color always --wrap never --pager never --plain --language bash %c
 
 fileviewer {
       " ActionScript:
@@ -1330,7 +1333,7 @@ set classify+='
       \  ::hypr/::, 󰌌 ::keyd/::, 󱓞 ::starship/::,  ::VSCodium/::, 󰍃 ::wlogout/::,
       \  ::public/::, 󰉍 ::downloads/::, 󰉏 ::pictures/::, 󰉐 ::root/::, 󰙨 ::tests/::,
       \ 󰫦 ::vendor/::, 󱍙 ::music/::, 󱧼 ::src/::,  ::data/::,  ::repos/::,
-      \  ::shared/::,  ::notes/::,  ::dropbox::,  ::gdrive/::,
+      \  ::shared/::,  ::notes/::,  ::dropbox::,  ::gdrive/::, 󰙨 ::t/::,
       \'
 
 " Independent Extensions
@@ -1535,9 +1538,10 @@ command! reload :write | restart full
 " =========================================================================== "
 
 
-" █▀▄ █▀▀ █▀▀ ▄▀█ █░█ █░░ ▀█▀ █▀
-" █▄▀ ██▄ █▀░ █▀█ █▄█ █▄▄ ░█░ ▄█
-" @defaults
+" █▄▄ ▄▀█ █▀ █▀▀
+" █▄█ █▀█ ▄█ ██▄
+" @base
+" Base QOL config suggested by the developer
 
 " -----------------------------------------------------------------------------
 " Panel configuration examples
@@ -1658,3 +1662,5 @@ nnoremap <a-o> :sync %c<cr>
 "     vifm --server-name "$VIFM_SERVER_NAME" --remote +"cd '$PWD'"
 "
 " let $VIFM_SERVER_NAME = v:servername
+
+" vim: set filetype=vim :

@@ -11,8 +11,8 @@ Vifm is a file manager with curses interface, which provides Vim-like environmen
 | rr       | Opens random media file  |
 | rv       | Opens random video file  |
 | Ctrl + f | Fuzzy Find Files         |
-| ?        | Fuzzy Find Files         |
-| /        | Fast Navigation Mode     |
+| /        | Buffer Search Files      |
+| ?        | Fast Navigation Mode     |
 | Ctrl + o | Go Backward History      |
 | Ctrl + i | Go Forward History       |
 | o        | Open With                |
