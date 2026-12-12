@@ -7,6 +7,10 @@ Item {
     implicitHeight: parent.height
     implicitWidth: batteryRow.width + 50
 
+    property color c_high: Colors.primary
+    property color c_low: "#f9e2af"
+    property color c_crit: "#f38ba8"
+
     SlantedBox {
         id: batteryBox
         slantType: "left"
@@ -32,7 +36,12 @@ Item {
 
             Text {
                 text: batteryBox.isCharging ? "CHG" : "PWR"
-                color: batteryBox.isCharging ? "#a6e3a1" : Colors.primary
+                color: {
+                    if (batteryBox.isCharging) return "#a6e3a1"
+                    if (batteryBox.batteryPercent > 40) return root.c_high
+                    else if (batteryBox.batteryPercent > 20) return root.c_low
+                    else return root.c_crit
+                }
                 font.pixelSize: 14
                 anchors.verticalCenter: parent.verticalCenter
             }
