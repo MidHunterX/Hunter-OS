@@ -97,7 +97,7 @@ local function cursor(visibility)
         hl.config({ cursor = { inactive_timeout = 0, hide_on_key_press = false } })
     elseif visibility == "hide" then
         hl.config({ cursor = { inactive_timeout = 3, hide_on_key_press = true } })
-    elseif visibility == "yeet" then
+    else
         hl.dispatch(hl.dsp.cursor.move({ x = 1920, y = 540 }))
     end
 end
@@ -267,16 +267,6 @@ hl.define_submap("Execute", function()
     hl.bind("V", function()
         hl.dispatch(hl.dsp.submap("Volume"))
         hl.exec_cmd(NOTIFY_SEND .. VolumeMenu)
-    end)
-
-    -- Toggle Waybar
-    hl.bind("SHIFT + W", function()
-        hl.dispatch(hl.dsp.submap("reset"))
-        hl.exec_cmd("killall -SIGUSR1 waybar")
-    end)
-    hl.bind("W", function()
-        hl.dispatch(hl.dsp.submap("reset"))
-        hl.exec_cmd("pkill -x waybar 2>/dev/null; waybar")
     end)
 
     -- exit submap

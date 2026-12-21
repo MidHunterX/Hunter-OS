@@ -89,8 +89,6 @@ Press `SUPER + E` to enter **Execute** Mode and activate the following keys
 | N         | **N**eovim as Text Input Mode                  |
 | P         | **P**rint Screen with Tesseract OCR Extraction |
 | V         | **V**olume Mode                                |
-| W         | **W**aybar Refresh                             |
-| SHIFT + W | **W**aybar Toggle                              |
 | ESC       | Disable Execute Mode                           |
 
 Press `SUPER + C` to enter **Cursor** Mode and activate the following keys
