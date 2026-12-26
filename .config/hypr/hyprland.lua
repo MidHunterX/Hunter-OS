@@ -95,15 +95,9 @@ hl.config({
     -- █ █▄░█ █▀█ █░█ ▀█▀
     -- █ █░▀█ █▀▀ █▄█ ░█░
     input = {
-        kb_model = "",
-        kb_layout = "us",
-        kb_variant = "",
-        kb_options = "",
-        kb_rules = "",
-        numlock_by_default = 1,
+        numlock_by_default = true,
         -- repeat_rate = 25,
         -- repeat_delay = 300,
-        left_handed = 0,
         follow_mouse = 2,
         mouse_refocus = false,
         float_switch_override_focus = 0,
@@ -122,7 +116,7 @@ hl.config({
             -- 0 -> disabled, 1 -> enabled with timeout, 2 -> enabled sticky
             drag_lock = 1,
             -- Sets the tap and drag mode for the touchpad
-            tap_and_drag = 1,
+            tap_and_drag = true,
             -- inverts the touchpad
             flip_x = false,
             flip_y = false
@@ -143,8 +137,8 @@ hl.config({
         workspace_swipe_touch_invert = false,
         workspace_swipe_min_speed_to_force = 30,
         workspace_swipe_cancel_ratio = 0.5,
-        workspace_swipe_create_new = 1,
-        workspace_swipe_forever = 1
+        workspace_swipe_create_new = true,
+        workspace_swipe_forever = true
     },
 
 

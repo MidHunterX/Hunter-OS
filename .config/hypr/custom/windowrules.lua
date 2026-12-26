@@ -90,6 +90,7 @@ end)
 hl.window_rule({
   name = "Local_Send",
   match = { class = "^(org.localsend.localsend_app)$" },
+  rounding_power = 2.0,
   float = true,
   size = { "480", "1024" },
   center = true,
