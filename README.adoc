@@ -71,7 +71,7 @@ Click the links below for a detailed documentation.
 
 | link:.config/tmux/[🍱 Tmux]
 | Terminal Multiplexer
-| image:.config/tmux/.assets/tmux.jpg[,128,link=.config/tmux/]
+| image:.config/tmux/.assets/tmux.jpg["Screenshot of a tmux session with three windows showcasing a futuristic looking slanted TUI. The frosted glass terminal is placed against a wallpaper of Carol the Witch from Maggot Baits in an defending pose clashing swords against an enemy attack and sparks flying around.",128,link=.config/tmux/]
 
 | link:.config/zathura/[📄 Zathura]
 | PDF Frontend
@@ -381,6 +381,7 @@ makepkg -si
 | efibootmgr      | Utility to modify the EFI Boot Manager  | pacman
 | grub            | GNU GRand Unified Bootloader            | pacman
 | ntfs-3g         | NTFS filesystem driver and utilities    | pacman
+| ntfsprogs       | NTFS userspace utilities (for ntfsfix)  | pacman
 | os-prober       | Utility to detect other OSes            | pacman
 | plymouth        | Graphical boot splash screen            | pacman
 | cantarell-fonts | Humanist sans serif font (for plymouth) | pacman
@@ -462,7 +463,9 @@ NOTE: Before installing jdk-openjdk, make sure to yeet out the pre-installed jav
 | voxtype-bin       | Voice-to-text Tool                    | aur
 |===
 
-NOTE: To install Voice Typing Feature, download whisper model with `voxtype setup --download`. Run daemon with `voxtype`. Then use `ScrollLock` as push-to-talk.
+NOTE: To install Voice Typing Feature, download whisper model with `voxtype
+setup --download`. Run daemon with `voxtype`. Use `ScrollLock` as push-to-talk
+by default. Grammar is corrected and punctuations are placed automatically.
 ====
 
 .📷 Audio, Video and Image
@@ -499,9 +502,10 @@ NOTE: To install Voice Typing Feature, download whisper model with `voxtype setu
 === 🌄 Image
 [%header]
 |===
-| Package Name | Description                          | Src
-| feh          | Image Viewer - Super light weight    | pacman
-| nomacs       | Image Viewer - Touch screen friendly | aur
+| Package Name   | Description                          | Src
+| feh            | Image Viewer - Super light weight    | pacman
+| nomacs         | Image Viewer - Touch screen friendly | aur
+| photocraft-bin | Agent-ready Photoshop alt in Rust    | aur
 |===
 ====
 
@@ -1192,7 +1196,12 @@ comprehensive subtitle UI supporting search and download.
 Install `easyeffects`, `lsp-plugins-lv2` and `calf`. Open `easyeffects` and add
 the *Autogain* effect. It will automatically detect and calibrate volume gain
 in real-time. After this, just open up `easyeffects` whenever you are watching
-any movies.
+any movies. If opening GUI is tedious, you can use the following cmd as well:
+
+[source,bash]
+----
+easyeffects --gapplication-service
+----
 
 === AutoEQ to another IEM
 
