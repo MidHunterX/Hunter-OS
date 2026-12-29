@@ -1,3 +1,5 @@
+update:
+  method: "never"
 gui:
   screenMode: "normal" # one of 'normal' | 'half' | 'full'
   scrollPastBottom: true
