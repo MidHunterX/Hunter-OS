@@ -102,8 +102,6 @@ Scope {
             segments: 8
         }
 
-        // ModuleWorkspaces {} // Not that useful compared to PixelUI
-
         // PROXIMITY: ModuleBrightness x ModuleBattery
         // Brightness impacts Battery life
         ModuleBrightness {
