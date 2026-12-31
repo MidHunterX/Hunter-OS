@@ -1,8 +1,10 @@
 import Quickshell
+import Quickshell.Io
 import QtQuick
 import Quickshell.Wayland
 import "PixelUI"
 import "DesktopUI"
+import "WLogout"
 
 Scope {
 
@@ -119,6 +121,59 @@ Scope {
     }
 
     PowerMenu {}
+
+    WLogout {
+        id: wlogout
+
+        LogoutButton {
+            command: "loginctl terminate-user $USER"
+            keybind: Qt.Key_L
+            text: "Logout [L]"
+            icon: "logout-adwaita"
+        }
+
+        LogoutButton {
+            command: "systemctl suspend"
+            keybind: Qt.Key_U
+            text: "Suspend [U]"
+            icon: "suspend-adwaita"
+        }
+
+        LogoutButton {
+            command: "systemctl poweroff"
+            keybind: Qt.Key_S
+            text: "Shutdown [S]"
+            icon: "shutdown-adwaita"
+        }
+
+        LogoutButton {
+            command: "sleep 30 && systemctl poweroff"
+            keybind: Qt.Key_G
+            text: "Good Night [G]"
+            icon: "sleep-adwaita"
+        }
+
+        LogoutButton {
+            command: "systemctl reboot"
+            keybind: Qt.Key_R
+            text: "Reboot [R]"
+            icon: "reboot-adwaita"
+        }
+
+        LogoutButton {
+            command: "kitty bash ~/Mid_Hunter/scripts/sys_windows.sh"
+            keybind: Qt.Key_W
+            text: "Windows [W]"
+            icon: "windows-hashicorp"
+        }
+    }
+
+    IpcHandler {
+        target: "wlogout"
+        function open(): void { wlogout.isOpen = true }
+        function close(): void { wlogout.isOpen = false }
+        function toggle(): void { wlogout.isOpen = !wlogout.isOpen }
+    }
 
     // Using DesktopUI/ModuleWifi instead of PixelUI/MeterWifi
     // Not enough importance to show it all times with PixelUI

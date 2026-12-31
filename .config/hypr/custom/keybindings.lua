@@ -29,7 +29,7 @@ hl.bind("Print", hl.dsp.exec_cmd("grim | wl-copy"))
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | wl-copy"))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("grim ~/Pictures/$(date +%Y%m%d-%H%M%S-%2N).jpg | wl-copy"))
 -- Logout Screen
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("wlogout --protocol layer-shell"))
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("qs ipc call wlogout toggle"))
 -- Exit Hyprland
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exit())
 
