@@ -17,6 +17,13 @@ hl.layer_rule({
   xray = false
 })
 
+hl.layer_rule({
+  name = "quickshell wlogout",
+  match = { namespace = "quickshell-wlogout" },
+  blur = true,
+  xray = true
+})
+
 -- Disable blur for everything except
 -- windowrule = match:class negative:^(kitty|launcher|logout_dialog)$, no_blur on
 

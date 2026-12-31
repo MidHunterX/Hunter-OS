@@ -116,10 +116,6 @@ Click the links below for a detailed documentation.
 | link:.config/quickshell/[⚡ Quickshell]
 | Status Bar
 | image:.config/quickshell/.assets/quickshell.png[,128,link=.config/quickshell/]
-
-| link:.config/wlogout/[🌳 Wlogout]
-| Logout Menu
-| image:.config/wlogout/.assets/wlogout.jpg[,128,link=.config/wlogout/]
 |===
 
 == 🍇 Directed Diagram Denoting Documented Dependencies
@@ -190,10 +186,12 @@ nvim --graphics_protocol--> kitty
 
 IMPORTANT: Color generators like matugen are so pervasive, it becomes a dependency for app config colors unless there's a way to set fallback colors on app configs. This generally makes the configs not plug-n-play friendly but, the main focus of this section is to make every configs independent (matugen Optional) and plug-n-play friendly again.
 
+`Plug n Play Status: ███████████████🮘 [15/16]`
+
 |===
-| 🟢 | matugen Optional (Fallback Colors)     | [12/16]
+| 🟢 | matugen Optional (Fallback Colors)     | [13/16]
 | 🟡 | matugen Optional (Fallback to Pink)    | [02/16]
-| 🔴 | matugen Required (No Fallback Colors)  | [02/16]
+| 🔴 | matugen Required (No Fallback Colors)  | [01/16]
 |===
 
 [source,mermaid,subs=attributes+]
@@ -225,7 +223,7 @@ gen --> nvim[🟢 nvim] --colors/colors.lua--> conditional_sourcing
 gen --> app[🟢 fuzzel] --themes/colors.ini--> default_fallback
 gen --> top[🟢 btop] --themes/colors.theme--> settings
 gen --> app2[🟢 vicinae] --(Plugins UI)--> settings
-gen --> power[🔴 wlogout]
+gen --> power[🟢 <del>wlogout</del> QuickShell]
 gen --> quickshell[🟢 <del>waybar</del> QuickShell]
 gen --> vis[🔴 cava]
 
@@ -249,7 +247,7 @@ prompt[🟡 starship] --> ansi
 [discrete]
 ==== Notes
 
-- [.line-through]#Waybar &# Wlogout: There's no way to conditionally source/implement fallback in GTK-CSS. Only way is to copy a generated file initially.
+- [.line-through]#Waybar & Wlogout#: There's no way to conditionally source/implement fallback in GTK-CSS. Only way is to copy a generated file initially.
 - cava: No option for theme fallback in config as it is doing an in-built parsing. The least resistant path would be to generate config file directly from matugen.
 
 Both solutions are non-plug-n-play friendly on their own unless you provide copy of a pre-generated file before running. Therefore use custom made status bar, logout screen etc. with a GUI shell framework like Astal with AGS (`aylurs-gtk-shell-git` Still uses GTK. GTK = lesser flexibility) or QuickShell (uses Qt = better flexibility).
@@ -399,8 +397,6 @@ makepkg -si
 | acpi         | Client for battery, power and thermal readings | pacman
 | acpi_call    | Kernel module call ACPI (/proc/acpi/call)      | pacman
 | acpid        | Daemon for ACPI power management events        | pacman
-| amd-ucode    | Microcode update image for AMD CPUs            | pacman
-| amdvlk       | AMD's standalone Vulkan driver                 | pacman
 | mesa-utils   | Essential Utilities for Open-source OpenGL     | pacman
 |===
 ====
@@ -570,7 +566,6 @@ When using `curlftpfs` to FUSE mount and copy files over FTP, there's a common i
 | wf-recorder                 | Wayland Screen Recorder      | aur
 | keyd                        | Key Remapping Daemon         | aur
 | awww                        | Wayland Wallpaper Daemon     | aur
-| wlogout                     | Logout Screen                | aur
 | clock-tui                   | TUI Clock (tclock)           | aur
 |===
 
@@ -596,6 +591,8 @@ WARNING: xdg-desktop-portal-hyprland enables features like screen sharing. There
 [%header]
 |===
 | Package Name             | Description                            | Src
+| amd-ucode                | Microcode update image for AMD CPUs    | pacman
+| amdvlk                   | AMD's standalone Vulkan driver         | pacman
 | iio-sensor-proxy         | Accelerometer Sensor Driver            | pacman
 | tlp                      | Laptop Power Optimization              | pacman
 | auto-cpufreq             | Dynamic CPU Clock Cycle Frequency      | aur
@@ -703,7 +700,7 @@ Install any one of the following to use systemwide:
 | Package Name     | Description         | Src
 | noto-fonts-emoji | Emoji by Google     | pacman
 | ttf-joypixels    | High quality emojis | pacman
-| ttf-twemoji      | Emoji by Twitter    | yay
+| ttf-twemoji      | Emoji by Twitter    | aur
 |===
 
 * noto-fonts-emoji emojis are easily distinguishable from each other when font size is small; like on terminals. Uses COLRv1.
@@ -1053,19 +1050,23 @@ logical sub-volumes. No more unmounting, no fsck, no live USB to resize
 partitions.
 ====
 
-.🤫 SSH Work-Life Separation (Multiple GitHub Accounts)
+.🤫 SSH Life-Life Separation (Multiple GitHub Accounts)
 [%collapsible]
 ====
 [discrete]
-== 🤫 SSH Work-Life Separation
+== 🤫 SSH Life-Life Separation
 
 Create separate SSH keys for separate stuff.
 
+NOTE: You can replace nemu with anything like work, private, client45 etc.
+
 [source,bash]
 ----
-ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519          # Personal Key
-ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_company  # Work Key
+ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519          # Key for Personal
+ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_nemu     # Key for Alt/Work
 ----
+
+Now we have to create a new HostName (which redirects to GitHub) for the new SSH key.
 
 .📝 $HOME/.ssh/config
 [source,config]
@@ -1074,30 +1075,42 @@ Host github.com
   IdentityFile ~/.ssh/id_ed25519
   IdentitiesOnly yes
 
-Host github-company
-  IdentityFile ~/.ssh/id_ed25519_company
+Host github-nemu
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519_nemu
   IdentitiesOnly yes
 ----
 
-.📝 $HOME/.gitconfig-company
+Create your alter ego. Or details of you being a wage slave.
+
+.📝 $HOME/.gitconfig-nemu
 [source,config]
 ----
-[url "git@github-company:"]
-  insteadOf = git@github.com:
-  insteadOf = https://github.com/
+[user]
+  name = Nemu Manaka
+  email = bestgirlnemu@paradise.com
+[init]
+  defaultBranch = master
 ----
 
-.📝 $HOME/.gitconfig
+Now link that new config to the directory you want it to work.
+
+.📝 $HOME/.gitconfig (add)
 [source,config]
 ----
 [includeIf "gitdir:~/projects/work/"]
-  path = ~/.gitconfig-company
+  path = ~/.gitconfig-nemu
 ----
 
 - `~/projects/personal/` → personal account
-- `~/projects/work/` → work account
+- `~/projects/work/` → alt/work account
+
+Test the connection of new host with: `ssh -T git@github-nemu`.
 
 Now you just clone normally. Git and SSH handle the rest. No more manual switching, no more mistakes.
+
+For alt account, clone command should use the custom host name instead of github.com like: `git clone git@github-nemu:{username}/{repo-name}.git`.
 ====
 
 .🌐 The Coherent Locale

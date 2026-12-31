@@ -10,6 +10,12 @@ intention. `#Hidden_UI: Screen borders as GUI shell interface`
 
 ## Modules
 
+### Pixel UI
+
+> Philosophy: Designed to show necessary information encoded in few pixels at all times.
+> Function: Repurposes the window gap space instead for full screen real-estate.
+> Form: Visually acts as a cyberpunk style slanted segmented accents around window edges.
+
 `./PixelUI/MeterBattery.qml` - 10 Segmented Lines denoting every 10%
 
 `./PixelUI/MeterTime.qml` - 2 Segmented Meters denoting hours and minutes
@@ -32,3 +38,9 @@ Displays in the middle replacing Workspace module temporarily.
 When you are idle and not using the system, the context of interaction changes.
 Instead of Workspace module for quick navigation, the time remaining in Idle
 daemon becomes high priority information; effectively replacing it.
+
+### WLogout
+
+`./WLogout/WLogout.qml`
+
+Full replacement for wlogout. Matugen reactive SVG icons. Cyberpunk style UI aesthetics.

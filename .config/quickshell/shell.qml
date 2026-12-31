@@ -128,42 +128,42 @@ Scope {
         LogoutButton {
             command: "loginctl terminate-user $USER"
             keybind: Qt.Key_L
-            text: "Logout [L]"
+            text: "Logout"
             icon: "logout-adwaita"
         }
 
         LogoutButton {
             command: "systemctl suspend"
             keybind: Qt.Key_U
-            text: "Suspend [U]"
+            text: "Suspend"
             icon: "suspend-adwaita"
         }
 
         LogoutButton {
             command: "systemctl poweroff"
             keybind: Qt.Key_S
-            text: "Shutdown [S]"
+            text: "Shutdown"
             icon: "shutdown-adwaita"
         }
 
         LogoutButton {
-            command: "sleep 30 && systemctl poweroff"
+            command: "sleep 60 && systemctl poweroff"
             keybind: Qt.Key_G
-            text: "Good Night [G]"
+            text: "Good Night"
             icon: "sleep-adwaita"
         }
 
         LogoutButton {
             command: "systemctl reboot"
             keybind: Qt.Key_R
-            text: "Reboot [R]"
+            text: "Reboot"
             icon: "reboot-adwaita"
         }
 
         LogoutButton {
             command: "kitty bash ~/Mid_Hunter/scripts/sys_windows.sh"
             keybind: Qt.Key_W
-            text: "Windows [W]"
+            text: "Windows"
             icon: "windows-hashicorp"
         }
     }
