@@ -5,6 +5,7 @@ QtObject {
     required property string command
     required property string text
     required property string icon
+    property string theme: "default"
     property var keybind: null
 
     id: button

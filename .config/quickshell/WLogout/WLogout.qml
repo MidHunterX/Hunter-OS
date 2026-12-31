@@ -212,7 +212,7 @@ Variants {
                                     Image {
                                         id: icon
                                         anchors.fill: parent
-                                        source: Qt.resolvedUrl(`icons/${tile.modelData.icon}.svg`)
+                                        source: Qt.resolvedUrl(`icons/${tile.modelData.theme}/${tile.modelData.icon}.svg`)
                                         sourceSize.width: width
                                         sourceSize.height: height
                                         fillMode: Image.PreserveAspectFit

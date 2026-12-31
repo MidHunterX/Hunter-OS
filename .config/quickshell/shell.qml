@@ -124,47 +124,55 @@ Scope {
 
     WLogout {
         id: wlogout
+        // Available themes: default, cybr
+        property string iconTheme: "default"
 
         LogoutButton {
             command: "loginctl terminate-user $USER"
             keybind: Qt.Key_L
             text: "Logout"
-            icon: "logout-adwaita"
+            icon: "logout"
+            theme: wlogout.iconTheme
         }
 
         LogoutButton {
             command: "systemctl suspend"
             keybind: Qt.Key_U
             text: "Suspend"
-            icon: "suspend-adwaita"
+            icon: "suspend"
+            theme: wlogout.iconTheme
         }
 
         LogoutButton {
             command: "systemctl poweroff"
             keybind: Qt.Key_S
             text: "Shutdown"
-            icon: "shutdown-adwaita"
+            icon: "shutdown"
+            theme: wlogout.iconTheme
         }
 
         LogoutButton {
             command: "sleep 60 && systemctl poweroff"
             keybind: Qt.Key_G
             text: "Good Night"
-            icon: "sleep-adwaita"
+            icon: "sleep"
+            theme: wlogout.iconTheme
         }
 
         LogoutButton {
             command: "systemctl reboot"
             keybind: Qt.Key_R
             text: "Reboot"
-            icon: "reboot-adwaita"
+            icon: "reboot"
+            theme: wlogout.iconTheme
         }
 
         LogoutButton {
             command: "kitty bash ~/Mid_Hunter/scripts/sys_windows.sh"
             keybind: Qt.Key_W
             text: "Windows"
-            icon: "windows-hashicorp"
+            icon: "windows"
+            theme: wlogout.iconTheme
         }
     }
 
