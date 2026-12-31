@@ -186,12 +186,10 @@ nvim --graphics_protocol--> kitty
 
 IMPORTANT: Color generators like matugen are so pervasive, it becomes a dependency for app config colors unless there's a way to set fallback colors on app configs. This generally makes the configs not plug-n-play friendly but, the main focus of this section is to make every configs independent (matugen Optional) and plug-n-play friendly again.
 
-`Plug n Play Status: ███████████████🮘 [15/16]`
-
 |===
 | 🟢 | matugen Optional (Fallback Colors)     | [13/16]
-| 🟡 | matugen Optional (Fallback to Pink)    | [02/16]
-| 🔴 | matugen Required (No Fallback Colors)  | [01/16]
+| 🟡 | matugen Optional (Fallback to Pink)    | [03/16]
+| 🔴 | matugen Required (No Fallback Colors)  | [00/16]
 |===
 
 [source,mermaid,subs=attributes+]
@@ -225,12 +223,12 @@ gen --> top[🟢 btop] --themes/colors.theme--> settings
 gen --> app2[🟢 vicinae] --(Plugins UI)--> settings
 gen --> power[🟢 <del>wlogout</del> QuickShell]
 gen --> quickshell[🟢 <del>waybar</del> QuickShell]
-gen --> vis[🔴 cava]
 
 ansi --> kitty
 git[🟢 lazygit] --> ansi
 fish[🟡 fish] --> ansi
 prompt[🟡 starship] --> ansi
+vis[🟡 cava] --> ansi
 
 %% ========================================================================= %%
 ----
@@ -916,9 +914,14 @@ sudoedit /etc/pacman.conf
 .📝 /etc/pacman.conf [add]
 [source,bash]
 ----
-ParallelDownloads = 5
+# Colors the output
 Color
+# Turns progress bar into a mini pacman game
 ILoveCandy
+# Organizes update packages in tabular form
+VerbosePkgLists
+# Faster package downloads
+ParallelDownloads = 5
 ----
 ====
 

@@ -17,20 +17,10 @@ input_path  = '~/.config/matugen/templates/hyprland.lua'
 output_path = '~/.config/hypr/colors/colors.lua'
 post_hook   = 'hyprctl reload config-only >/dev/null'
 
-# [templates.vicinae]
-# input_path = './templates/vicinae.toml'
-# output_path = '~/.local/share/vicinae/themes/matugen.toml'
-# post_hook = 'vicinae theme set matugen'
-
 [templates.waybar]
 input_path  = '~/.config/matugen/templates/waybar.css'
 output_path = '~/.config/waybar/colors.css'
 post_hook   = 'pkill -SIGUSR2 waybar'
-
-[templates.cava]
-input_path  = '~/.config/matugen/templates/cava.ini'
-output_path = '~/.config/cava/themes/colors'
-post_hook   = "pkill -USR1 cava"
 
 [templates.dunst]
 input_path  = '~/.config/matugen/templates/dunst.conf'
@@ -54,6 +44,16 @@ post_hook = 'pkill -SIGUSR1 nvim'
 input_path = '~/.config/matugen/templates/quickshell.json'
 output_path = '~/.config/quickshell/config/colors.json'
 # output_path = '~/.local/state/quickshell/user/generated/colors.json'
+
+# [templates.vicinae]
+# input_path = './templates/vicinae.toml'
+# output_path = '~/.local/share/vicinae/themes/matugen.toml'
+# post_hook = 'vicinae theme set matugen'
+
+# [templates.cava]
+# input_path  = '~/.config/matugen/templates/cava.ini'
+# output_path = '~/.config/cava/themes/colors'
+# post_hook   = "pkill -USR1 cava"
 
 # ▄▀█ █▄░█ █▀ █
 # █▀█ █░▀█ ▄█ █

@@ -38,7 +38,7 @@ Variants {
         color: "transparent"
 
         // Uncomment for power-on flickering
-        onVisibleChanged: if (visible) boot.restart()
+        // onVisibleChanged: if (visible) boot.restart()
 
         contentItem {
             focus: root.isOpen
