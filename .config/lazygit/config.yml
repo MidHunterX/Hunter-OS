@@ -68,15 +68,14 @@ refresher:
   fetchInterval: 60 # Re-fetch interval in seconds.
 keybinding:
   universal:
-    quit: "q"
-    quit-alt1: "x" # <c-c>
-    prevItem: "<up>" # <up> used for selecting commit history messages also
-    nextItem: "<down>" # <down> used for selecting commit history messages also
+    quit: ["q", "x"]
+    prevItem: ["<up>", k] # <up> used for selecting commit history messages also
+    nextItem: ["<down>", j] # <down> used for selecting commit history messages also
     # HJKL - to scroll
     scrollLeft: H
     scrollRight: L
-    scrollUpMain-alt1: "" # K
-    scrollDownMain-alt1: "" # J
+    scrollUpMain: [<pgup>, <ctrl+u>] # K
+    scrollDownMain: [<pgdown>, <ctrl+d>] # J
     prevPage: K # ','
     nextPage: J # .
 git:
@@ -94,7 +93,9 @@ git:
     - main
     - develop
   # branchLogCmd: "git log --graph --color=always --abbrev-commit --decorate --date=relative --pretty=medium --oneline {{branchName}} --"
-  branchLogCmd: "git log --all --graph --color=always --pretty=format:'%C(magenta)%h  %C(white)%an  %ar%C(auto) %D%n%s%n'"
+  branchLogs:
+    - customLogCommand: "git log --all --graph --color=always --pretty=format:'%C(magenta)%h  %C(white)%an  %ar%C(auto) %D%n%s%n'"
+    - {}
   # %h: commit hash
   # %an: author name
   # %ar: author date
