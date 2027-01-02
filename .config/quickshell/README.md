@@ -12,6 +12,8 @@ intention. `#Hidden_UI: Screen borders as GUI shell interface`
 
 ### Pixel UI
 
+Edward Tufte’s data-ink ratio principle on steroids.
+
 > Philosophy: Designed to show necessary information encoded in few pixels at all times.
 > Function: Repurposes the window gap space instead for full screen real-estate.
 > Form: Visually acts as a cyberpunk style slanted segmented accents around window edges.
@@ -43,4 +45,7 @@ daemon becomes high priority information; effectively replacing it.
 
 `./WLogout/WLogout.qml`
 
-Full replacement for wlogout. Matugen reactive SVG icons. Cyberpunk style UI aesthetics.
+Full replacement for wlogout. Matugen reactive SVG icons. Cyberpunk style UI
+aesthetics. The button grid is made up of diagonal chamfered panels which seem
+to solve Hermann Grid Illusion problem as well. Create nested keybindings for
+modal execution.

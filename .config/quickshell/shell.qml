@@ -168,7 +168,7 @@ Scope {
         }
 
         LogoutButton {
-            command: "kitty bash ~/Mid_Hunter/scripts/sys_windows.sh"
+            command: "qs ipc call wlogout_windows open && qs ipc call wlogout close"
             keybind: Qt.Key_W
             text: "Windows"
             icon: "windows"
@@ -181,6 +181,41 @@ Scope {
         function open(): void { wlogout.isOpen = true }
         function close(): void { wlogout.isOpen = false }
         function toggle(): void { wlogout.isOpen = !wlogout.isOpen }
+    }
+
+    WLogout {
+        id: wlogout_windows
+
+        LogoutButton {
+            command: "kitty bash ~/Mid_Hunter/scripts/sys_windows.sh"
+            keybind: Qt.Key_W
+            text: "Windows"
+            icon: "windows"
+            theme: wlogout.iconTheme
+        }
+
+        LogoutButton {
+            command: "kitty bash intention gaming"
+            keybind: Qt.Key_G
+            text: "Gaming"
+            icon: "windows/gaming"
+            theme: wlogout.iconTheme
+        }
+
+        LogoutButton {
+            command: "kitty bash intention photoshop"
+            keybind: Qt.Key_P
+            text: "Photoshop"
+            icon: "windows/photoshop"
+            theme: wlogout.iconTheme
+        }
+    }
+
+    IpcHandler {
+        target: "wlogout_windows"
+        function open(): void { wlogout_windows.isOpen = true }
+        function close(): void { wlogout_windows.isOpen = false }
+        function toggle(): void { wlogout_windows.isOpen = !wlogout_windows.isOpen }
     }
 
     // Using DesktopUI/ModuleWifi instead of PixelUI/MeterWifi

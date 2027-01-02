@@ -12,7 +12,7 @@ Variants {
 
     // Alpha handled by Iris agent via awww via hyprland
     property color backgroundColor: Qt.rgba(Colors.background.r, Colors.background.g, Colors.background.b, 0.00)
-    property color buttonColor: Colors.surface_container
+    property color buttonColor: Qt.rgba(Colors.surface_container.r, Colors.surface_container.g, Colors.surface_container.b, 0.60)
     property color buttonHoverColor: Colors.primary
     property color textColor: Colors.on_background
     property color textHoverColor: Colors.background
